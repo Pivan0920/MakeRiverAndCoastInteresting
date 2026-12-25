@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#0284c7'/><stop offset='100%' stop-color='#0d9488'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(#g)'/><path d='M10 38c6-10 14-14 22-8s16 2 22-8' fill='none' stroke='#e0f2fe' stroke-width='5' stroke-linecap='round'/><path d='M10 49c6-6 14-8 22-4s16 1 22-5' fill='none' stroke='#ffffff' stroke-width='4' stroke-linecap='round' opacity='.85'/><path d='M18 28L30 14l10 10 6-6 6 10z' fill='#ffffff' opacity='.92'/></svg>"/>
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#0284c7'/><stop offset='100%' stop-color='#0d9488'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(#g)'/><path d='M10 38c6-10 14-14 22-8s16 2 22-8' fill='none' stroke='#e0f2fe' stroke-width='5' stroke-linecap='round'/><path d='M10 49c6-6 14-8 22-4s16 1 22-5' fill='none' stroke='#ffffff' stroke-width='4' stroke-linecap='round' opacity='.85'/><path d='M18 28L30 14l10 10 6-6 6 10z' fill='#ffffff' opacity='.92'/></svg>"/>
 <title>HKDSE Geography | C2: Managing River &amp; Coastal Environments</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]}};</script>
@@ -329,16 +331,85 @@ html.lite .btn:hover,html.lite .tab-btn:hover{scale:none;translate:none}
 html.lite .tab-panel>div[class*="bg-gradient"]{background-image:linear-gradient(to right,var(--tw-gradient-stops))!important;box-shadow:0 6px 18px rgba(20,60,140,.25)}
 html.lite .tab-panel>div[class*="bg-gradient"] h2,html.lite .tab-panel>div[class*="bg-gradient"] p{transform:none}
 @media (prefers-reduced-motion:reduce){.card::after,.card:hover::after{animation:none}}
+
+/* ===== SELECT / DROPDOWN DARK & LIGHT MODE FIX ===== */
+select.btn{appearance:auto;-webkit-appearance:menulist;padding:.48rem .95rem;cursor:pointer;text-align:left;color-scheme:light}
+select.btn option{background:#ffffff;color:#0f172a;font-weight:600}
+.dark select.btn{color-scheme:dark;background-color:rgba(15,23,42,.88)!important;color:#f1f5f9!important;border-color:rgba(148,163,184,.35)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 18px rgba(0,0,0,.38)}
+.dark select.btn:hover{background-color:rgba(30,41,59,.95)!important;border-color:rgba(56,189,248,.55)!important}
+.dark select.btn:focus{outline:2px solid rgba(56,189,248,.65);outline-offset:2px}
+.dark select.btn option,.dark select.btn optgroup{background:#0f172a!important;color:#f1f5f9!important}
+.dark select.btn option:checked{background:#0284c7!important;color:#ffffff!important}
+html.lite.dark select.btn{background-color:#1e293b!important;color:#f1f5f9!important}
+
+/* ===== ANIMATED REVISION NOTES ACCORDION ===== */
+details.acc{overflow:hidden}
+details.acc>summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;cursor:pointer;font-weight:700;padding:.85rem 1.1rem;list-style:none;user-select:none;transition:background-color .25s ease}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary:hover{background:rgba(10,132,255,.08)}
+.dark details.acc>summary:hover{background:rgba(56,189,248,.1)}
+details.acc .acc-chev{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9999px;font-size:.9rem;background:rgba(10,132,255,.12);color:#0284c7;transition:transform .42s cubic-bezier(.34,1.56,.64,1),background-color .25s ease}
+.dark details.acc .acc-chev{background:rgba(56,189,248,.18);color:#7dd3fc}
+details.acc.is-open .acc-chev{transform:rotate(180deg);background:rgba(10,132,255,.22)}
+details.acc .acc-body{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-6px);transition:grid-template-rows .42s cubic-bezier(.22,1,.36,1),opacity .32s ease,transform .38s cubic-bezier(.22,1,.36,1)}
+details.acc.is-open .acc-body{grid-template-rows:1fr;opacity:1;transform:none}
+details.acc .acc-inner{overflow:hidden}
+html.lite details.acc .acc-body,html.lite details.acc .acc-chev{transition:none}
+html.lite details.acc[open] .acc-body{grid-template-rows:1fr;opacity:1;transform:none}
+html.lite details.acc[open] .acc-chev{transform:rotate(180deg)}
+
+/* ===== SMOOTH SCROLLING (MOBILE & DESKTOP) ===== */
+html{scroll-behavior:auto;-webkit-overflow-scrolling:touch}
+body,#sideMenu,.tbl,main{-webkit-overflow-scrolling:touch}
+#sideMenu,.tbl{overscroll-behavior:contain}
+html.mob .kw{cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* ===== TOP BAR ALIGNMENT ===== */
+header.sticky .h-14{display:flex;align-items:center}
+#themeBtn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;line-height:1;height:2.25rem;padding:0 .95rem;margin-right:.125rem;vertical-align:middle}
+#menuBtn{display:inline-flex;align-items:center;justify-content:center;line-height:1;height:2.25rem;padding:0 1rem}
+#curTab{height:1.95rem;align-items:center}
+@media (max-width:640px){
+ header.sticky .h-14{padding-left:1rem;padding-right:1rem}
+ #themeBtn{height:2.35rem;padding:0 .85rem}
+ #menuBtn{height:2.35rem;padding:0 .85rem}
+}
+
+/* ===== MINIMALISTIC CUSTOM CURSOR (DESKTOP ONLY) ===== */
+@media (hover: hover) and (pointer: fine){
+ html:not(.lite):not(.mob) body,
+ html:not(.lite):not(.mob) a,
+ html:not(.lite):not(.mob) button,
+ html:not(.lite):not(.mob) summary,
+ html:not(.lite):not(.mob) select,
+ html:not(.lite):not(.mob) .kw{cursor:none!important}
+ html:not(.lite):not(.mob) input[type=text],
+ html:not(.lite):not(.mob) textarea{cursor:text!important}
+}
+#curDot,#curRing{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:9999px;transform:translate3d(-100px,-100px,0);opacity:0;transition:opacity .25s ease,width .22s cubic-bezier(.22,1,.36,1),height .22s cubic-bezier(.22,1,.36,1),background-color .2s ease,border-color .2s ease}
+#curDot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#0284c7}
+.dark #curDot{background:#38bdf8}
+#curRing{width:28px;height:28px;margin:-14px 0 0 -14px;border:1.5px solid rgba(2,132,199,.55);background:transparent}
+.dark #curRing{border-color:rgba(125,211,252,.55);background:transparent}
+#curRing.hov{width:42px;height:42px;margin:-21px 0 0 -21px;border-color:rgba(2,132,199,.85);background:rgba(2,132,199,.12)}
+.dark #curRing.hov{border-color:rgba(125,211,252,.9);background:rgba(56,189,248,.14)}
+
+#curRing.txt{border-color:rgba(2,132,199,.38);background:transparent}
+.dark #curRing.txt{border-color:rgba(125,211,252,.38);background:transparent}
+#curDot.txt{opacity:.55!important}
+#curRing.down{width:22px;height:22px;margin:-11px 0 0 -11px;background:rgba(2,132,199,.2)}
+.dark #curRing.down{background:rgba(56,189,248,.22)}
+html.lite #curDot,html.lite #curRing,html.mob #curDot,html.mob #curRing{display:none!important}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
 <header class="sticky top-0 z-40 backdrop-blur bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
- <div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+ <div class="max-w-7xl mx-auto px-5 sm:px-6 h-14 flex items-center justify-between gap-3">
   <div class="flex items-center gap-3 min-w-0"><div class="relative shrink-0"><button class="btn pulse" id="menuBtn" aria-label="Open chapter menu" aria-expanded="false">☰ Menu</button><div id="menuHint">👆 Click here to open the menu</div></div><div class="min-w-0"><div class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">HKDSE Geography &middot; Compulsory 2</div>
   <h1 class="text-base sm:text-lg font-extrabold leading-tight">Managing River &amp; Coastal Environments</h1></div></div>
-  <div class="flex gap-2">
-   
-   <span class="chip hidden md:inline-flex" id="curTab">1. Water Cycle &amp; Basin</span><button class="btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+  <div class="flex items-center gap-2.5 shrink-0">
+   <span class="chip hidden md:inline-flex whitespace-nowrap" id="curTab">1. Water Cycle &amp; Basin</span>
+   <button class="btn whitespace-nowrap shrink-0" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
   </div></div>
  
 </header>
@@ -395,7 +466,7 @@ html.lite .tab-panel>div[class*="bg-gradient"] h2,html.lite .tab-panel>div[class
  </div>
  <div class="grid lg:grid-cols-2 gap-6">
   <div class="card p-5 space-y-3"><h3 class="font-bold text-lg">How to draw a watershed</h3>
-   <ol class="list-decimal pl-5 text-sm space-y-1.5"><li>Identify the ridge that separates the basin from neighbouring basins.</li><li>At one end of the ridge, find the spur that extends towards the river mouth and encircles the channel network. Draw a smooth line along the highest points of the spur (it cuts every contour at right angles).</li><li>Repeat for the other end of the ridge. The two lines must meet at the mouth of the river.</li></ol>
+   <ol class="list-decimal pl-5 text-sm space-y-1.5"><li>Identify the ridge that separates the basin from neighbouring basins.</li><li>Follow the spur toward the river mouth along its highest points (cut contours at right angles).</li><li>Repeat for the other end of the ridge. The two lines must meet at the mouth of the river.</li></ol>
    <div class="note note-amber">The area enclosed by this line is the drainage basin.</div></div>
   <div class="card p-5 space-y-3"><h3 class="font-bold text-lg">Drainage density calculator</h3>
    <p class="text-xs muted">Drainage density = total length of channels ÷ area of the basin (km/km²). Defaults give a worked example.</p>
@@ -1923,12 +1994,47 @@ const FC=[
 function filterFc(c,b){document.querySelectorAll('#fcFilter .btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawFc(c)}
 function drawFc(cat){fcGrid.innerHTML=FC.filter(f=>cat==='All'||f[3]===cat).map(f=>'<div class="perspective h-44 cursor-pointer"><div class="flip-card w-full h-full" onclick="this.classList.toggle(\'flipped\')"><div class="flip-card-inner relative w-full h-full"><div class="flip-card-front absolute inset-0 card flex flex-col items-center justify-center text-center p-4"><span class="text-[10px] font-bold uppercase text-sky-600 dark:text-sky-300">'+f[3]+' · tap</span><h4 class="text-lg font-extrabold mt-1">'+f[0]+'</h4></div><div class="flip-card-back absolute inset-0 rounded-2xl bg-sky-700 text-white flex items-center justify-center text-center p-4 text-sm">'+f[2]+'</div></div></div></div>').join('');if(!showZh)document.querySelectorAll('.zh').forEach(e=>e.style.display='none')}
 const NOTES=[
- ['1. Drainage Basin & Storm Hydrograph',['Pathways: interception, infiltration, overland flow, throughflow, groundwater (base) flow.','Vegetation: dense vegetation increases interception & infiltration → gentle hydrograph; sparse vegetation → steep hydrograph.','Surface: impermeable concrete blocks infiltration → fast overland flow, short lag time, high peak discharge.']],
- ['2. Upper, Middle & Lower Course',['Upper: steep, vertical erosion → V-shaped valley, interlocking spurs, waterfalls, plunge pools, gorges.','Middle: gentler, lateral erosion → meanders (river cliff on outer bank, slip-off slope on inner bank).','Lower: flat, deposition → oxbow lakes, floodplains, levees, braided streams, deltas.']],
- ['3. Waves & Coastal Landforms',['Constructive waves: low height, long wavelength, 10 or fewer per minute, strong swash and weak backwash → deposition. Destructive waves: high, short wavelength, more than 10 per minute, weak swash and strong backwash → erosion.','Erosional: cliff, wave-cut notch, wave-cut platform, crack → cave → arch → stack → stump.','Depositional: longshore drift builds beaches, spits, bars & lagoons, tombolos.']],
- ['4. Management Strategies',['River hard: channelisation, dredging, dykes/embankments, bypass floodway, Village Flood Pumping Scheme. Soft: land use management, afforestation, flood warning systems.','Coast hard: sea walls, breakwaters, rock armour/rip-rap, gabions. Soft: beach nourishment. Climate change (rising sea level, stronger typhoons, storm surges) is a continuing threat.']]];
-function initNotes(){notesBox.innerHTML=NOTES.map((n,i)=>'<details class="acc card" '+(i===0?'open':'')+'><summary>'+n[0]+'</summary><div class="px-4 pb-4 pt-2"><ul>'+n[1].map(x=>'<li>'+x+'</li>').join('')+'</ul></div></details>').join('')}
-
+ ['1. Drainage Basin & Storm Hydrograph',[
+  ['Pathways','Interception → infiltration → overland flow, throughflow & base flow.','sky'],
+  ['Vegetation','Dense = more interception & infiltration → gentle graph.','emerald'],
+  ['Surface','Concrete = no infiltration → short lag, high peak flood.','rose']]],
+ ['2. Upper, Middle & Lower Course',[
+  ['Upper','Steep · vertical erosion → V-valley, spurs, waterfall, gorge.','emerald'],
+  ['Middle','Gentler · lateral erosion → meander, river cliff, slip-off slope.','sky'],
+  ['Lower','Flat · deposition → oxbow, floodplain, levee, braided stream, delta.','amber']]],
+ ['3. Waves & Coastal Landforms',[
+  ['Constructive','≤10/min · low, long · strong swash → deposition.','emerald'],
+  ['Destructive','>10/min · high, short · strong backwash → erosion.','rose'],
+  ['Erosional','Cliff, platform · crack → cave → arch → stack → stump.','amber'],
+  ['Depositional','Longshore drift → beach, spit, bar & lagoon, tombolo.','sky']]],
+ ['4. Management Strategies',[
+  ['River hard','Channelisation, dredging, dykes, bypass floodway, Village Flood Pumping Scheme.','slate'],
+  ['River soft','Land use management, afforestation, flood warning systems.','emerald'],
+  ['Coast hard','Sea wall, breakwater, rock armour / rip-rap, gabions.','slate'],
+  ['Coast soft','Beach nourishment.','sky'],
+  ['Ongoing risk','Sea-level rise, stronger typhoons, storm surges.','rose']]]];
+function initNotes(){
+ notesBox.innerHTML=NOTES.map((n,i)=>{
+  const cards=n[1].map(p=>'<div class="note note-'+p[2]+' text-xs sm:text-sm"><b class="block mb-0.5">'+p[0]+'</b>'+p[1]+'</div>').join('');
+  return '<details class="acc card'+(i===0?' is-open':'')+'" '+(i===0?'open':'')+'>'
+   +'<summary><span>'+n[0]+'</span><span class="acc-chev" aria-hidden="true">▾</span></summary>'
+   +'<div class="acc-body"><div class="acc-inner"><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 px-4 pb-4 pt-2">'+cards+'</div></div></div></details>';
+ }).join('');
+ notesBox.querySelectorAll('details.acc').forEach(d=>{
+  const sum=d.querySelector('summary');
+  sum.addEventListener('click',e=>{
+   e.preventDefault();
+   if(LITE){d.open=!d.open;d.classList.toggle('is-open',d.open);return}
+   if(d.open&&d.classList.contains('is-open')){
+    d.classList.remove('is-open');
+    clearTimeout(d._t);d._t=setTimeout(()=>{d.open=false},380);
+   }else{
+    clearTimeout(d._t);d.open=true;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('is-open')));
+   }
+  });
+ });
+}
 
 /* ===== SECTION 1: WATER CYCLE & DRAINAGE BASIN ===== */
 function wcGY(x){return 232-95*Math.exp(-Math.pow((x-140)/115,2))+.08*Math.max(0,x-300)+40*smooth(480,560,x)}
@@ -1945,12 +2051,12 @@ function initWater(){
   ['trans','Transpiration','','#f97316',[[[150,g(150)-50],[160,130],[170,78]]],.2,6,'Plants lose water vapour through their leaves. Evaporation + transpiration together are called evapotranspiration. <b>Transfer:</b> vegetation → atmosphere.'],
   ['cond','Condensation','','#94a3b8',[[[520,100],[490,84],[455,74],[420,70]]],.14,8,'Water vapour cools and changes back into tiny water droplets, forming clouds. <b>Store:</b> atmosphere (water vapour and droplets).'],
   ['prec','Precipitation','','#38bdf8',[[[160,84],[166,170],[172,g(172)-6]],[[460,90],[464,180],[466,248]],[[230,60],[236,150],[240,g(240)-6]]],.55,18,'Water falls from clouds as rain, snow or hail onto the land and sea. <b>Transfer:</b> atmosphere → land and sea. A river gets some water directly from precipitation.'],
-  ['inter','Interception, stem flow & drip flow','','#22c55e',[[[142,g(150)-56],[150,g(150)-38],[156,g(150)-6]],[[170,g(150)-52],[164,g(150)-30],[160,g(150)-4]]],.4,8,'Rain is trapped by leaves (<b>interception</b>). Water may run down stems and branches (<b>stem flow</b>) or drip from leaves (<b>drip flow</b>) before reaching the ground. This slows the water down.'],
+  ['inter','Interception, stem flow & drip flow','','#22c55e',[[[142,g(150)-56],[150,g(150)-38],[156,g(150)-6]],[[170,g(150)-52],[164,g(150)-30],[160,g(150)-4]]],.4,8,'Leaves trap rain (<b>interception</b>). It then slides down stems (<b>stem flow</b>) or drips off leaves (<b>drip flow</b>), slowing flow to the ground.'],
   ['infil','Infiltration','','#14b8a6',[[[262,g(262)],[262,g(262)+34]],[[300,g(300)],[300,g(300)+34]]],.3,8,'Water seeps into the soil through <b>infiltration</b> and is stored in unsaturated rock/soil as the <b>soil moisture store</b>.'],
   ['perc','Percolation','','#6366f1',[[[262,g(262)+34],[262,g(262)+88]],[[300,g(300)+34],[300,g(300)+88]]],.22,8,'Water moves further down from the soil into the rocks by <b>percolation</b> and is held in the <b>groundwater store</b> (saturated rock).'],
   ['over','Overland flow (surface run-off)','','#0284c7',[line(170,222,()=>-3,10)],.5,12,'Water flows downslope in sheets over the surface. It takes the <b>shortest time</b> to reach a river, so it is the fastest pathway.'],
   ['thr','Throughflow (subsurface run-off)','','#0d9488',[line(200,335,x=>22*(1-smooth(300,335,x))-1*smooth(300,335,x),14)],.2,10,'Water flows slowly downhill inside the soil towards the river. Slower than overland flow, faster than groundwater flow.'],
-  ['gw','Groundwater flow / base flow','','#4f46e5',[line(190,500,()=>92,22).concat([[525,300],[545,274]])],.1,12,'Water flows very slowly downslope through saturated rock. It is the <b>slowest</b> flow because it must infiltrate, percolate and then move through tiny rock pores. It feeds rivers in <b>dry periods</b> (base flow).'],
+  ['gw','Groundwater flow / base flow','','#4f46e5',[line(190,500,()=>92,22).concat([[525,300],[545,274]])],.1,12,'<b>Slowest</b> flow — moves through tiny pores in saturated rock. Feeds rivers during <b>dry periods</b> (base flow).'],
   ['chan','Channel flow','','#0369a1',[line(222,496,()=>-2,30).concat([[540,249],[600,249],[660,250]])],.35,24,'Water flows in the river channel (surface run-off) to the sea. A river gets water from direct precipitation, overland flow, throughflow and groundwater flow.']];
  WCP=D.map(d=>({id:d[0],n:d[1],zh:d[2],col:d[3],paths:d[4].map(PL),sp:d[5],cnt:d[6],txt:d[7],part:[]}));
  WCP.forEach(p=>{for(let i=0;i<p.cnt;i++)p.part.push({u:rnd(0,1),k:Math.floor(rnd(0,p.paths.length))})});
@@ -1959,7 +2065,7 @@ function initWater(){
  showWC(null);
  const rows=[['1','Rainwater reaches the ground','Precipitation','transfer'],['2','Stored on the earth\'s surface (e.g. ponds, vegetation)','Surface store','store'],['3','Flows downslope in sheets','Overland flow (surface run-off)','transfer'],['4','Seeps into the soil','Infiltration','transfer'],['5','Stored in unsaturated rock/soil','Soil moisture store','store'],['6','Flows slowly downhill in the soil','Throughflow (subsurface run-off)','transfer'],['7','Moves further down into rocks','Percolation','transfer'],['8','Stored in rocks','Groundwater store','store'],['9','Flows downslope in the rock','Groundwater flow / base flow (subsurface run-off)','transfer'],['10','River flows to the sea','Channel flow (surface run-off)','transfer']];
  $('pathTbl').innerHTML=rows.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td><span class="chip" style="'+(r[3]==='store'?'':'background:#fef3c7;color:#78350f')+'">'+(r[3]==='store'?'Store':'Transfer')+'</span> '+r[2]+'</td></tr>').join('');
- const Q=[['Name the processes by which water moves between stores.','Evaporation, transpiration, condensation, precipitation, infiltration, percolation, overland flow, throughflow, groundwater flow and channel flow.'],['Which flow takes the shortest time to reach a river? Which is the slowest? Why?','Overland flow is the shortest because water runs over the surface. Groundwater flow is the slowest because the water must first infiltrate and percolate, then creep through tiny pores in the rock.'],['How do rivers get water during dry periods?','From groundwater flow (base flow): water stored in the rocks seeps slowly into the channel even when it is not raining.']];
+ const Q=[['Name the processes by which water moves between stores.','Evaporation, transpiration, condensation, precipitation, infiltration, percolation, overland flow, throughflow, groundwater flow and channel flow.'],['Which flow takes the shortest time to reach a river? Which is the slowest? Why?','<b>Fastest:</b> overland flow (runs straight across the surface). <b>Slowest:</b> groundwater flow (filters through soil and tiny rock pores).'],['How do rivers get water during dry periods?','From groundwater flow (base flow): water stored in the rocks seeps slowly into the channel even when it is not raining.']];
  $('thinkWater').innerHTML=Q.map((q,i)=>'<div class="note note-slate flex flex-col items-center justify-center text-center gap-5 p-5" style="min-height:11rem"><b class="text-base leading-snug">'+(i+1)+'. '+q[0]+'</b><button class="btn px-5 py-2" onclick="document.getElementById(\'tw'+i+'\').classList.toggle(\'hidden\')">Show / hide answer</button><p id="tw'+i+'" class="hidden note note-emerald w-full text-sm text-center">'+q[1]+'</p></div>').join('');
  initNet();
  const T=[['Source','Where the river starts, normally high up in the mountains where rain collects or a spring is found.'],['Tributary','A small stream that flows into the main channel.'],['Confluence','Where two streams meet.'],['Main river','The main stream into which the tributaries flow.'],['Distributary','A stream that branches off and flows away from the main channel.'],['Mouth','Where a river enters the sea.'],['Watershed','The boundary of a drainage basin: an imaginary line joining the high ground (ridges and spurs) that separates adjacent basins.'],['Catchment area','Another name for the drainage basin: all precipitation falling on it drains into the main river.']];
@@ -1968,7 +2074,7 @@ function initWater(){
  const pat=[['Dendritic','Looks like a tree with many branches. Many tributaries join one main river.','M60 96 L60 62 L44 42 L34 18 M60 62 L78 44 L90 20 M60 78 L40 64 L24 56 M60 78 L82 66 L98 58 M44 42 L54 24 M78 42 L68 26'],['Rectangular','Tributaries join one another and finally the main river at roughly right angles (controlled by a set of joints).','M60 96 L60 62 L30 62 L30 30 M60 62 L90 62 L90 24 M60 80 L102 80 L102 52 M30 46 L10 46 M90 40 L112 40'],['Trellis','Tributaries join the main river at right angles; resistant and less resistant rock strips run in parallel.','M60 96 L60 8 M60 80 L28 80 L28 42 M60 80 L92 80 L92 42 M60 58 L36 58 L36 22 M60 58 L84 58 L84 22'],['Centripetal','Rivers flow down the sides of hills in all directions towards a centre where there is a lake (inland basins).','M10 12 L50 44 M110 12 L70 44 M10 92 L50 58 M110 92 L70 58 M60 4 L60 38 M6 52 L44 52 M114 52 L76 52'],['Radial','Rivers flow in all directions from a centre down the sides of a hill.','M60 50 L60 6 M60 50 L98 20 M60 50 L112 50 M60 50 L98 80 M60 50 L60 96 M60 50 L22 80 M60 50 L8 50 M60 50 L22 20']];
  $('patGrid').innerHTML=pat.map((p,i)=>'<div class="note note-slate"><b>'+(i+1)+'. '+p[0]+'</b><svg viewBox="0 0 120 100" class="w-full h-28 my-1" style="background:rgba(125,211,252,.12);border-radius:8px"><path d="'+p[2]+'" fill="none" stroke="#0ea5e9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="flow"/>'+(i===3?'<ellipse cx="60" cy="50" rx="14" ry="9" fill="#38bdf8" stroke="#0369a1"/>':'')+(i===4?'<path d="M44 58 Q60 28 76 58Z" fill="#a16207" opacity=".55"/>':'')+'</svg><p class="text-xs">'+p[1]+'</p></div>').join('');
 }
-function showWC(id){wcSel=id;const p=WCP.find(x=>x.id===id);$('wcInfo').innerHTML=p?'<b>'+p.n+'</b><p class="mt-1">'+p.txt+'</p>':'<b>The water cycle</b><p class="mt-1">Water keeps moving between three major stores: the <b>ocean/sea</b>, the <b>land</b> (surface store and subsurface store) and the <b>atmosphere</b>. Movement from one store to another is a <b>transfer</b>. The total amount of water stays constant, but its distribution changes. Click a process to follow it.</p>'}
+function showWC(id){wcSel=id;const p=WCP.find(x=>x.id===id);$('wcInfo').innerHTML=p?'<b>'+p.n+'</b><p class="mt-1">'+p.txt+'</p>':'<b>The water cycle</b><p class="mt-1">Water cycles between three stores: <b>ocean</b>, <b>land</b> (surface &amp; subsurface), and <b>atmosphere</b>. Movement between them is a <b>transfer</b>. Click a process to trace it.</p>'}
 function drawWC(){
  const c=wcCtx,D=isDark();c.clearRect(0,0,760,380);skyScene(c,760,380,250,true);
  cloud(c,150,56,1.5,D);cloud(c,440,64,1.8,D);
@@ -2051,7 +2157,7 @@ function evisible(tab){const e=$('tab-'+tab);return e&&!e.classList.contains('hi
 let dlCtx,wpCtx,ssCtx,wpRough=false;
 function initCourseExtra(){
  $('courseExtra').innerHTML=
- sec('Energy of a river & discharge','Water in a river has potential energy (stored, above sea level) and kinetic energy (movement). It is the kinetic energy that shapes the landscape. Energy depends on the amount of channel water and the speed of water flow, i.e. on <b>discharge</b>.',
+ sec('Energy of a river & discharge','<b>Potential energy</b> (height) turns into <b>kinetic energy</b> (flow), which shapes the land. Controlled by <b>discharge</b> (water volume × speed).',
   `<div class="grid lg:grid-cols-2 gap-5"><div class="space-y-3"><canvas id="dlCv" class="cvf"></canvas>
    <div class="note note-sky text-center">\\[ A = W \\times D \\qquad Q = A \\times V \\]<span class="text-xs">A = cross-sectional area (m²), W = width (m), D = average depth (m), V = velocity (m/s), Q = discharge (m³/s)</span></div></div>
    <div class="space-y-3">${slr('dlW','Stream width W (m)',2,30,10,1)}${slr('dlD','Average depth D (m)',.3,4,1.2,.1)}${slr('dlV','Velocity V (m/s)',.1,3,1,.1)}<div id="dlOut" class="note note-emerald"></div>
@@ -2062,7 +2168,7 @@ function initCourseExtra(){
    <tr><td><b>2 Steepness of valley slope</b></td><td>Steep → less infiltration → more overland flow → larger amount of channel water → more energy</td><td><span class="chip" style="background:#dcfce7;color:#166534">Positive</span></td></tr>
    <tr><td><b>3 Permeability of soils and rocks</b></td><td>High permeability → more infiltration → less overland flow → smaller amount of channel water → less energy</td><td><span class="chip" style="background:#fee2e2;color:#991b1b">Negative</span></td></tr>
    <tr><td><b>4 Vegetation cover</b></td><td>Dense vegetation → more interception and infiltration → less overland flow → smaller amount of channel water → less energy</td><td><span class="chip" style="background:#fee2e2;color:#991b1b">Negative</span></td></tr></tbody></table></div><p class="text-xs muted">More rainfall or snowmelt always gives a larger amount of channel water and more river energy.</p>`)+
- sec('Wetted perimeter & friction lab','Friction occurs where water touches the banks and bed. The longer the wetted perimeter, the greater the friction and the slower the flow. All three channels below have the same cross-sectional area (18 m²).',
+ sec('Wetted perimeter & friction lab','Longer wetted perimeter = more friction = slower flow. All three channels share the same <b>18 m²</b> area.',
   `<canvas id="wpCv" class="cvf"></canvas><div class="flex flex-wrap gap-2 items-center"><button class="btn" id="wpBtn">Bed: smooth (click to make it rough)</button><span class="text-xs muted">A rough bed (pebbles, stones, boulders) has a longer wetted perimeter and more friction. Turbulence shows the river is spending energy to overcome friction, so the speed of flow is actually low.</span></div><div id="wpOut" class="note note-sky"></div>`)+
  sec('How river energy changes downstream','In general the energy of a river increases from source to mouth, then drops to almost nothing at the mouth. ',
   `<div class="overflow-x-auto"><table class="tbl"><thead><tr><th>Section</th><th>Elevation / gradient</th><th>Catchment area & channel water</th><th>Roughness</th><th>Shape</th><th>Overall river energy</th></tr></thead><tbody>
@@ -2144,7 +2250,7 @@ let wfCtx,wfMode='wet',wfLevel=0;
 function initHKRivers(){
  const R=['Tuen Mun River','Shan Pui River','Kam Tin River','Sham Chun / Shenzhen River','River Beas / Sheung Yue River','River Indus / Ng Tung River','Lam Tsuen River','Shing Mun River','Tung Chung River'];
  $('hkRiverBox').innerHTML=
- sec('Hong Kong river environment','Rivers are mostly short and small; a few larger rivers are in the north-west. They have a steep upper course and a very gentle lower course; the middle course is not distinctive. Wet and dry seasons make discharge vary: heavy summer rain gives large discharge and easy flooding in low-lying areas.'.replace('</span>','</span>')+'',
+ sec('Hong Kong river environment','Mostly short and small (larger in the NW). Steep upper course, flat lower course, unclear middle course. Heavy summer rain spikes discharge and floods low-lying land.'.replace('</span>','</span>')+'',
   `<div class="flex flex-wrap gap-1.5">${R.map((r,i)=>`<span class="chip">${i+1} ${r}</span>`).join('')}</div>`)+
  sec('Wetland vs fish pond: flood storage lab','A wetland on a floodplain absorbs flood water. Raise the flood level and compare.',
   `<canvas id="wfCv" class="cvf"></canvas><div class="grid sm:grid-cols-3 gap-3 items-end"><div class="flex gap-1"><button class="btn on" id="wfWet">Wetland</button><button class="btn" id="wfPond">Converted to fish pond</button></div><div class="sm:col-span-2">${slr('wfL','River flood level',0,100,0,1)}</div></div><div id="wfOut" class="note note-sky"></div>`)+
@@ -2243,7 +2349,7 @@ function drawUF(){
 let woCtx;
 function initWavesExtra(){
  $('wavesExtra').innerHTML=
- sec('How waves are made and how they break','Wind blowing over the sea creates friction between air and water, so wind energy passes to the water and makes a swell and a wave. Water particles in the wave move in circular orbits and the wave moves forward. In shallow water the sea bed distorts the orbits and the wave breaks.',
+ sec('How waves are made and how they break','Wind friction transfers energy into waves. Particles spin in circles offshore; shallow seabeds flatten the orbits until waves break.',
   `<canvas id="woCv" class="cvf"></canvas><div class="grid sm:grid-cols-4 gap-2 text-xs"><div class="note note-sky"><b>(a) Crest</b>: the highest point</div><div class="note note-sky"><b>(b) Trough</b>: the lowest point</div><div class="note note-sky"><b>(c) Wavelength</b>: horizontal distance between two crests (or troughs)</div><div class="note note-sky"><b>(d) Wave height</b>: vertical distance between crest and trough</div></div>`)+
  sec('Factors affecting wave energy','Wave action is the most important erosive force on the coast. Wave energy depends on wind speed, wind duration and fetch (the distance of open water a wave travels without land in the way).',
   `<div class="grid lg:grid-cols-2 gap-4"><div class="space-y-3">${slr('feW','Wind speed (km/h)',0,120,60,1)}${slr('feF','Fetch (km)',5,1000,300,5)}${slr('feD','Duration of wind (hours)',1,48,12,1)}<div class="space-y-2"><div class="text-xs font-semibold">Wave energy</div><div class="h-4 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div id="feBar" class="h-full rounded-full" style="width:0%;background:linear-gradient(90deg,#10b981,#f59e0b,#ef4444);transition:width .3s"></div></div><div id="feOut" class="note note-sky"></div></div></div>
@@ -2290,7 +2396,7 @@ function initClandsExtra(){
   <tr><td>Spit</td><td>Longshore drift deposits sediment in slack water where the coastline changes direction; the tip curves when wind direction changes; marshland may form behind</td><td>Pui O, Lantau</td></tr>
   <tr><td>Bar & lagoon</td><td>A spit extends across a bay (or two spits join), blocking it; water trapped behind is a lagoon</td><td>(South Africa shown in text)</td></tr>
   <tr><td>Tombolo</td><td>A spit builds up and joins an island to the mainland, or two islands together</td><td>Kiu Tsui; Cheung Chau</td></tr></tbody></table></div>`)+
- sec('Sorting of sediment on a beach','Strong swash carries sediment up the shore. With weak backwash there is not enough energy to pull large sediment back, so it stays high on the beach. Rocks and boulders are thrown to the backshore only by storm waves. Drag the storm.',
+ sec('Sorting of sediment on a beach','Strong swash pushes sediment up; weak backwash leaves larger pieces high on the shore. Only storm waves toss boulders to the backshore.',
   `<canvas id="bsCv" class="cvf"></canvas>${slr('bsS','Storm strength',0,100,15,1)}<div id="bsOut" class="note note-sky"></div>`)+
  sec('Cheung Chau: two spits make a tombolo','Longshore drift driven by the winter and summer monsoons builds a spit from each island; the two spits join.',
   `<canvas id="ccCv" class="cvf"></canvas>${slr('ccG','Time (growth)',0,100,10,1)}`);
@@ -2337,16 +2443,16 @@ const CMS={
 const RCL=[['Does it meet everyone\'s needs?','Society'],['Will it provide jobs? Will it encourage new business?','Economy'],['Is it affordable? How is it going to be funded?','Economy'],['What will the effects on the environment be?','Environment'],['Will it preserve the heritage of the area?','Society']];
 let rcAns=RCL.map(()=>null);
 function initCoast(){
- $('zoneInfo').innerHTML=[['Offshore','Beyond the lowest water level; always under water.'],['Nearshore','From the lowest water level to the low-tide level; covered by water most of the time. The finest sediment settles here.'],['Foreshore','Between the low-tide and high-tide levels; covered and uncovered by every tide.'],['Backshore','Above the high-tide level up to the highest water level; reached only by storm waves, where the largest sediment is left.'],['Shore','Backshore + foreshore + nearshore: the zone where land and sea interact. The zones are divided mainly because of tidal range. Tides are variations in sea level caused by the gravitational pull of the moon and sun.']].map(z=>`<div class="note note-sky"><b>${z[0]}</b><p class="mt-1">${z[1]}</p></div>`).join('');
+ $('zoneInfo').innerHTML=[['Offshore','Beyond the lowest water level; always under water.'],['Nearshore','From the lowest water level to the low-tide level; covered by water most of the time. The finest sediment settles here.'],['Foreshore','Between the low-tide and high-tide levels; covered and uncovered by every tide.'],['Backshore','Above the high-tide level up to the highest water level; reached only by storm waves, where the largest sediment is left.'],['Shore','Backshore + foreshore + nearshore. Divided by <b>tidal range</b> (moon &amp; sun gravity).']].map(z=>`<div class="note note-sky"><b>${z[0]}</b><p class="mt-1">${z[1]}</p></div>`).join('');
  $('coastBox').innerHTML=
- sec('Hong Kong\'s coastline','About two million years ago some parts of Hong Kong were submerged. Rising sea levels produced many offshore islands and an indented coastline about 800 km long with a narrow belt of coastal land.',
+ sec('Hong Kong\'s coastline','Submerged ~2 million years ago → many offshore islands and an indented <b>~800 km</b> coastline.',
   `<div class="grid md:grid-cols-4 gap-3 text-sm"><div class="note note-sky"><b>Depositional</b> (mudflats, large sandy beaches): low-lying coast in the west, e.g. Deep Bay.</div><div class="note note-rose"><b>Erosional</b> (steep rocky slope, cliff, rocky platform): the eastern coast faces the open sea, rugged and mostly well-jointed rock.</div><div class="note note-amber"><b>Mixed</b> (rocky coast with small beaches).</div><div class="note note-slate"><b>Artificial</b> (reclamation): both sides of Victoria Harbour.</div></div>`)+
- sec('Reclamation: how it changes Victoria Harbour','Hilly terrain and narrow coastal land mean flat land is scarce, so the coast has been reclaimed since the 19th century (Victoria Harbour, new towns, Chek Lap Kok airport). Total land area 1,106.3 km², of which reclaimed land is 70.2 km² (about 6.3%).',
+ sec('Reclamation: how it changes Victoria Harbour','Flat land is scarce, so reclamation grew Victoria Harbour, new towns and Chek Lap Kok. <b>70.2 km²</b> reclaimed out of 1,106.3 km² (~6.3%).',
   `<canvas id="rcCv" class="cvf"></canvas>${slr('rcS','Reclamation',0,100,0,1)}<div id="rcOut" class="note note-amber"></div>
    <div class="overflow-x-auto"><table class="tbl"><thead><tr><th>Activity</th><th>Positive impact</th><th>Negative impact / limitation</th></tr></thead><tbody>
    <tr><td><b>Reclamation</b></td><td>Land for development, helping quality of life</td><td>Buries marine habitats; high cost; straight coastline looks unnatural; narrower harbour speeds up currents and affects navigation safety; concentrated activity pollutes coastal water (toxic chemicals and heavy metals in sewage) and kills marine life</td></tr>
    <tr><td><b>Recreation</b> (hotels, malls, golf courses, Disneyland, swimming, boating, diving, fishing, surfing at Big Wave Bay)</td><td>Places to relax</td><td>Mangroves and coral reefs removed for facilities; boating pollutes and disturbs Chinese White Dolphins; water sports damage coral reefs; large numbers of tourists cause water and land pollution</td></tr></tbody></table></div>`)+
- sec('Coastal protection strategies','Choose a strategy and watch waves hit the shore. Hard structures defend high-value areas (both sides of Victoria Harbour, new towns); soft strategies are friendlier to nature but less effective.',
+ sec('Coastal protection strategies','Pick a defence to see how waves react. Hard = strong for high-value areas; soft = greener but weaker.',
   `<canvas id="cmCv" class="cvf"></canvas><div class="flex flex-wrap gap-1.5" id="cmBtns">${Object.keys(CMS).map(k=>`<button class="btn ${k==='none'?'on':''}" data-k="${k}">${CMS[k][0]}</button>`).join('')}</div><div id="cmInfo" class="note note-slate"></div>
    <div class="grid md:grid-cols-2 gap-3 text-sm"><div class="note note-slate"><b>Hard strategies:</b> sea walls, breakwaters, rock armour / rip-rap, gabions. <b>Limitations:</b> expensive; look unnatural; may cause other problems such as water pollution and erosion elsewhere; restrict access to beaches; not sustainable.</div><div class="note note-emerald"><b>Soft strategy:</b> beach nourishment. <b>Limitations:</b> not as effective as hard strategies; may involve high maintenance costs.</div></div>`)+
  sec('Sustainable coastal management','Match each question decision makers ask to the correct principle of sustainable development.',
@@ -2462,13 +2568,24 @@ function kwTipInit(){
   tip.querySelector('.kwt-c').innerHTML='<b>Concept:</b> '+k.c;
   tip.querySelector('.kwt-t').innerHTML='<b>Did you know?</b> '+k.tr;
   if(k.img){if(img.getAttribute('src')===k.img&&img.complete&&img.naturalWidth)box.style.display='block';else{box.style.display='none';img.src=k.img}}else{box.style.display='none';img.removeAttribute('src')}
-  tip.classList.add('on');place();
+  tip.classList.add('on');el.classList.add('kwon');place();
  };
  const hide=()=>{tip.classList.remove('on');if(cur){cur.classList.remove('kwon');cur=null}};
- document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('.kw');if(el)show(el)});
- document.addEventListener('mouseout',e=>{const el=e.target.closest&&e.target.closest('.kw');if(el&&!(e.relatedTarget&&el.contains(e.relatedTarget)))hide()});
- document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.kw');if(el){if(cur===el&&tip.classList.contains('on')){hide()}else{show(el);el.classList.add('kwon')}}else{hide()}
-  setTimeout(()=>kwHL([...document.querySelectorAll('.tab-panel:not(.hidden)')]),LITE?400:120)});
+ const canHover=matchMedia('(hover: hover) and (pointer: fine)').matches;
+ let shownAt=0;
+ if(canHover){
+  document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('.kw');if(el){shownAt=performance.now();show(el)}});
+  document.addEventListener('mouseout',e=>{const el=e.target.closest&&e.target.closest('.kw');if(el&&!(e.relatedTarget&&el.contains(e.relatedTarget)))hide()});
+ }
+ document.addEventListener('click',e=>{
+  const el=e.target.closest&&e.target.closest('.kw');
+  if(el){
+   if(cur===el&&tip.classList.contains('on')){
+    if(performance.now()-shownAt>250)hide();
+   }else{shownAt=performance.now();show(el)}
+  }else{hide()}
+  setTimeout(()=>kwHL([...document.querySelectorAll('.tab-panel:not(.hidden)')]),LITE?400:120);
+ });
  window.addEventListener('scroll',hide,{passive:true});window.addEventListener('resize',hide);
 }
 
@@ -2596,6 +2713,33 @@ window.addEventListener('DOMContentLoaded',()=>{
  perfInit();
 requestAnimationFrame(loop);
 });
+
+/* ===== MINIMALISTIC CUSTOM CURSOR ===== */
+(function(){
+ if(!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+ const dot=document.createElement('div');dot.id='curDot';
+ const ring=document.createElement('div');ring.id='curRing';
+ document.body.appendChild(dot);document.body.appendChild(ring);
+ let tx=-100,ty=-100,rx=-100,ry=-100,run=false,vis=false;
+ const INTER='a,button,summary,select,input,label,.kw,.flip-card,[role=button]';
+ const step=()=>{
+  if(LITE||ISTOUCH){run=false;dot.style.opacity=0;ring.style.opacity=0;return}
+  rx+=(tx-rx)*.18;ry+=(ty-ry)*.18;
+  ring.style.transform=`translate3d(${rx.toFixed(1)}px,${ry.toFixed(1)}px,0)`;
+  if(Math.abs(tx-rx)>.2||Math.abs(ty-ry)>.2)requestAnimationFrame(step);else run=false;
+ };
+ addEventListener('pointermove',e=>{
+  if(LITE||ISTOUCH||e.pointerType==='touch')return;
+  tx=e.clientX;ty=e.clientY;
+  dot.style.transform=`translate3d(${tx}px,${ty}px,0)`;
+  if(!vis){vis=true;rx=tx;ry=ty;dot.style.opacity=1;ring.style.opacity=1}
+  const isInt=!!(e.target&&e.target.closest&&e.target.closest(INTER));const isTxt=!isInt&&!!(e.target&&e.target.closest&&e.target.closest('p,li,td,th,h1,h2,h3,h4,span,b,strong,em,summary'));ring.classList.toggle('hov',isInt);ring.classList.toggle('txt',isTxt);dot.classList.toggle('txt',isTxt);
+  if(!run){run=true;requestAnimationFrame(step)}
+ },{passive:true});
+ addEventListener('pointerdown',()=>{if(!LITE&&!ISTOUCH)ring.classList.add('down')},{passive:true});
+ addEventListener('pointerup',()=>{ring.classList.remove('down')},{passive:true});
+ document.addEventListener('mouseleave',()=>{vis=false;dot.style.opacity=0;ring.style.opacity=0});
+})();
 </script>
 </body>
 </html>
